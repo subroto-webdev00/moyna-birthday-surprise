@@ -33,9 +33,9 @@ main,.panel{animation:panelIn .9s cubic-bezier(.2,.8,.2,1) both}
 .headline{text-shadow:0 0 27px #ff80aa55,0 0 60px #ff80aa22}
 .confetti{position:fixed;z-index:5;pointer-events:none;top:-20px;font-size:20px;animation:confettiFall var(--cd) linear forwards;filter:drop-shadow(0 2px 4px #0004)}
 @keyframes confettiFall{to{transform:translate(var(--cx),110vh) rotate(720deg);opacity:.1}}
-.paper{position:relative;overflow:hidden}
-.paper::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:paperShine 4s ease-in-out infinite 1s;pointer-events:none}
-@keyframes paperShine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.paper{position:relative}
+.paper::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%) 0 0/250% 100% no-repeat;animation:paperShine 4s ease-in-out infinite 1s;pointer-events:none}
+@keyframes paperShine{0%,60%{background-position:200% 0}100%{background-position:-100% 0}}
 .petal{font-size:28px;filter:drop-shadow(0 2px 4px #0004)}
 @media (prefers-reduced-motion:reduce){
   .dot,.heart,.confetti,.petal,main,.panel,.eyebrow,.headline,.gallery-frame,.subtitle,.hint,.gift-button{animation:none!important}
